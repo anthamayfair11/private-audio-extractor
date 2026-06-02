@@ -1,0 +1,12 @@
+# ffmpeg.wasm は SharedArrayBuffer を使うため、以下のヘッダが必須。
+# これが無いと crossOriginIsolated が false になり、初期化で失敗する。
+<IfModule mod_headers.c>
+    Header set Cross-Origin-Opener-Policy "same-origin"
+    Header set Cross-Origin-Embedder-Policy "require-corp"
+</IfModule>
+
+# .wasm の MIME タイプが正しく返らない環境への保険
+AddType application/wasm .wasm
+
+# JS モジュールの MIME 保険（古い設定環境向け）
+AddType text/javascript .js

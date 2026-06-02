@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>このアプリについて｜どこにも送らない動画音声抽出ツール</title>
+  <meta name="description" content="どこにも送らない動画音声抽出ツールのプライバシー方針・免責事項・ライセンスについて。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app__head">
+      <h1 class="app__title">このアプリについて</h1>
+      <p class="app__lead"><a href="./index.html">← ツールに戻る</a></p>
+    </header>
+
+    <section class="card">
+      <h2 class="about__h">このツールについて</h2>
+      <p>動画ファイルから音声トラックを抽出するためのブラウザ完結型ツールです。</p>
+      <p>すべての変換処理はお使いのブラウザ内（端末上）で実行されます。</p>
+    </section>
+
+    <section class="card">
+      <h2 class="about__h">プライバシーについて</h2>
+      <p>本ツールは、利用者のファイル、操作内容、個人情報を一切収集・送信・保存しません。</p>
+      <p>動画ファイルはサーバーへアップロードされることなく、ブラウザ内のみで処理されます。</p>
+      <p>アクセス解析ツールやCookieも使用していません。</p>
+      <p>本ツール内で利用しているFFmpeg関連のファイル（<span class="mono">vendor/ffmpeg/</span>配下）も、すべて本サイト（xenonsegawa.com）内から配信されており、外部CDNや第三者サービスへの通信は発生しません。</p>
+    </section>
+
+    <section class="card">
+      <h2 class="about__h">免責事項</h2>
+      <p>本ツールは無償で提供されています。</p>
+      <p>変換結果の正確性・完全性、および本ツールの使用に伴って生じた一切の損害について、開発者は責任を負いかねます。重要なファイルは必ず事前にバックアップをお取りください。</p>
+    </section>
+
+    <section class="card">
+      <h2 class="about__h">ライセンス</h2>
+      <p>本ツールのソースコード（FFmpeg関連を除く自作部分）は MIT License で提供されています。</p>
+      <p>本ツールは FFmpeg（LGPLv2.1）を ffmpeg.wasm 経由で利用しています。</p>
+      <p class="muted small">
+        参照：
+        <a href="./LICENSE">MIT License</a> ／
+        <a href="./vendor/ffmpeg/LICENSE.txt">FFmpeg (LGPLv2.1) 本文</a>
+      </p>
+    </section>
+
+    <p class="center"><a href="./index.html">← ツールに戻る</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <p class="license-notice">
+      This software uses code of
+      <a href="https://ffmpeg.org" target="_blank" rel="noopener">FFmpeg</a>
+      licensed under the
+      <a href="./vendor/ffmpeg/LICENSE.txt">LGPLv2.1</a>
+      via
+      <a href="https://github.com/ffmpegwasm/ffmpeg.wasm" target="_blank" rel="noopener">ffmpeg.wasm</a>.
+    </p>
+    <p class="app-info">
+      <a href="./index.html">トップへ戻る</a>
+    </p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# OS / エディタ
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# ログ・一時
+*.log
+*.tmp
+
+# 依存（開発時に一時取得する場合のみ。配布物の vendor/ は意図的にコミットする）
+node_modules/
+package-lock.json
+package.json
+
+# 注意:
+# vendor/ は ffmpeg.wasm を自前ホストする本ツールの配布要件のため、
+# あえて Git 管理に含めています（除外しないこと）。

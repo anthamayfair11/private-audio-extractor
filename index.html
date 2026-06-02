@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>どこにも送らない動画音声抽出ツール</title>
+  <meta name="description" content="動画ファイルから音声だけをブラウザ内で取り出すツール。動画は端末から外に出ません。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app__head">
+      <h1 class="app__title">どこにも送らない動画音声抽出ツール</h1>
+      <p class="app__lead">動画から音声だけを取り出します</p>
+      <p class="app__privacy">🔒 動画はあなたの端末内だけで処理され、サーバーには送信されません。</p>
+    </header>
+
+    <!-- 初期化（ffmpeg.wasm 読み込み）中の表示 -->
+    <section id="loading" class="card" aria-live="polite">
+      <p class="status-text">ツールを準備中です…（初回のみ 30MB 程度のダウンロードがあります）</p>
+      <div class="progress">
+        <div id="loadBar" class="progress__bar" style="width:0%"></div>
+      </div>
+      <p id="loadDetail" class="muted small">読み込み開始…</p>
+    </section>
+
+    <!-- 初期化失敗時の表示 -->
+    <section id="bootError" class="card card--error hidden" aria-live="assertive">
+      <p class="status-text" id="bootErrorMsg">読み込みに失敗しました。</p>
+      <button id="reloadBtn" type="button" class="btn">ページを再読み込み</button>
+      <details class="logbox">
+        <summary>詳細を表示</summary>
+        <pre id="bootErrorLog"></pre>
+      </details>
+    </section>
+
+    <!-- メインUI（初期化完了後に表示） -->
+    <div id="main" class="hidden">
+      <!-- ファイル選択 -->
+      <section
+        id="dropzone"
+        class="card dropzone"
+        tabindex="0"
+        role="button"
+        aria-label="動画ファイルを選択、またはドラッグ&ドロップ">
+        <p class="dropzone__main">ここに動画をドラッグ&ドロップ</p>
+        <p class="dropzone__sub">またはクリックして選択</p>
+        <p class="muted small">対応形式：MP4, MOV, MKV, WebM, AVI, FLV, TS, MPEG ほか</p>
+        <input id="fileInput" type="file" accept="video/*,.mkv,.ts,.mts,.m2ts,.flv,.3gp,.m2ts" hidden>
+      </section>
+
+      <!-- 選択済みファイル情報 -->
+      <section id="fileInfo" class="card hidden">
+        <p><span class="label">ファイル：</span><span id="fileName" class="mono"></span></p>
+        <p><span class="label">サイズ：</span><span id="fileSize"></span></p>
+        <p><span class="label">推定形式：</span><span id="fileType"></span></p>
+      </section>
+
+      <!-- 出力形式選択 -->
+      <section class="card">
+        <p class="label">出力形式：</p>
+        <div class="formats">
+          <label class="format"><input type="radio" name="fmt" value="m4a" checked> <span>M4A</span><small class="muted">汎用・小サイズ（推奨）</small></label>
+          <label class="format"><input type="radio" name="fmt" value="mp3"> <span>MP3</span><small class="muted">互換性最優先</small></label>
+          <label class="format"><input type="radio" name="fmt" value="wav"> <span>WAV</span><small class="muted">編集・音声処理用</small></label>
+        </div>
+      </section>
+
+      <!-- 変換実行 -->
+      <section class="card center">
+        <button id="convertBtn" type="button" class="btn btn--primary" disabled>変換する</button>
+      </section>
+
+      <!-- 変換中の進捗 -->
+      <section id="converting" class="card hidden" aria-live="polite">
+        <p class="status-text" id="convStatus">変換中…</p>
+        <div class="progress">
+          <div id="convBar" class="progress__bar" style="width:0%"></div>
+        </div>
+      </section>
+
+      <!-- 完了 -->
+      <section id="done" class="card card--ok hidden" aria-live="polite">
+        <p class="status-text">変換が完了しました 🎉</p>
+        <a id="downloadLink" class="btn btn--primary" download>保存する</a>
+        <button id="againBtn" type="button" class="btn btn--ghost">もう一度変換する</button>
+      </section>
+
+      <!-- 変換エラー -->
+      <section id="convError" class="card card--error hidden" aria-live="assertive">
+        <p class="status-text" id="convErrorMsg">変換に失敗しました。</p>
+        <button id="retryBtn" type="button" class="btn">もう一度試す</button>
+        <details class="logbox">
+          <summary>詳細を表示</summary>
+          <pre id="convErrorLog"></pre>
+        </details>
+      </section>
+    </div>
+
+    <footer class="app__foot">
+      <p class="muted small">すべての処理はブラウザ内で完結します。外部サーバーへの送信は一切ありません。</p>
+    </footer>
+  </main>
+
+  <footer class="site-footer">
+    <p class="license-notice">
+      This software uses code of
+      <a href="https://ffmpeg.org" target="_blank" rel="noopener">FFmpeg</a>
+      licensed under the
+      <a href="./vendor/ffmpeg/LICENSE.txt">LGPLv2.1</a>
+      via
+      <a href="https://github.com/ffmpegwasm/ffmpeg.wasm" target="_blank" rel="noopener">ffmpeg.wasm</a>.
+    </p>
+    <p class="app-info">
+      <a href="./about.html">このアプリについて</a>
+    </p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
